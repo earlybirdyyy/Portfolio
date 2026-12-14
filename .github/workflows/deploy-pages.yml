@@ -1,0 +1,56 @@
+name: Publish latest portfolio version
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get portfolio files
+        uses: actions/checkout@v4
+
+      - name: Find the latest version
+        id: version
+        shell: bash
+        run: |
+          latest=$(
+            for folder in */; do
+              name="${folder%/}"
+              if [[ "$name" =~ ^[vV][0-9]+$ && -f "$folder/index.html" ]]; then
+                printf '%s\t%s\n' "${name:1}" "$name"
+              fi
+            done | sort -n | tail -n 1 | cut -f 2
+          )
+          if [[ -z "$latest" ]]; then
+            echo "No numbered version folder with an index.html was found."
+            exit 1
+          fi
+          echo "Publishing $latest"
+          echo "folder=$latest" >> "$GITHUB_OUTPUT"
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Package the selected version
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ steps.version.outputs.folder }}
+
+      - name: Publish the website
+        id: deployment
+        uses: actions/deploy-pages@v4
