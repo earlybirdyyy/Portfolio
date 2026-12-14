@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maps Lead Generation &amp; Enrichment Case Study — Earl Rian Alcera</title>
+  <meta name="description" content="Inside an n8n lead generation workflow using Google Maps, Serper, MyEmailVerifier, Google Sheets, and Slack to find and enrich B2B leads.">
+  <meta name="author" content="Earl Rian Alcera">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="From a business search to a useful lead record — Maps Lead Generation &amp; Enrichment">
+  <meta property="og:description" content="A detailed look at Google Maps lead sourcing, website enrichment, review context, email verification, and organized output in n8n.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-studies.css">
+</head>
+<body class="cs-page">
+  <a class="cs-skip" href="#main">Skip to case study</a>
+  <header class="cs-header"><div class="cs-wrap cs-header-inner"><a class="cs-logo" href="../index.html" aria-label="Earl Rian Alcera — home"><span>E.R.</span> ALCERA</a><nav aria-label="Main navigation"><a href="../index.html#case-studies">Case studies</a><a class="cs-nav-contact" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a></nav></div></header>
+  <main id="main" class="cs-wrap">
+    <section class="cs-hero" aria-labelledby="case-title">
+      <a class="cs-back" href="../index.html#case-studies"><span aria-hidden="true">←</span> All case studies</a>
+      <p class="cs-kicker">03 / Automation build / B2B lead research</p>
+      <h1 id="case-title">From a business search to a useful lead record.</h1>
+      <p class="cs-hero-intro">Maps Lead Generation &amp; Enrichment brings business details, website contacts, social links, review context, and email verification into one n8n workflow.</p>
+      <div class="cs-actions"><a class="cs-button cs-button-primary" href="https://www.loom.com/embed/9755de03c0e6460b84b9b22cc7041ebb" target="_blank" rel="noopener">Watch the demo <span aria-hidden="true">↗</span></a><a class="cs-button" href="https://www.loom.com/embed/f933675b39064190b4d2d5589a781c89" target="_blank" rel="noopener">Watch the full walkthrough <span aria-hidden="true">↗</span></a></div>
+      <dl class="cs-facts"><div class="cs-fact"><dt>Orchestration</dt><dd>n8n + APIs<small>Maps sourcing, website enrichment, and lead routing.</small></dd></div><div class="cs-fact"><dt>Lead quality step</dt><dd>Email verification<small>MyEmailVerifier checks the email addresses found.</small></dd></div><div class="cs-fact"><dt>Delivered output</dt><dd>Google Sheets + Slack<small>Organized lead records and a completion notification.</small></dd></div></dl>
+    </section>
+    <figure class="cs-figure cs-figure-main cs-figure-dark"><a href="../assets/maps-lead-generation-enrichment-2cf6186a-1712w.webp" target="_blank" rel="noopener" aria-label="Open full-size Maps Lead Generation and Enrichment workflow in a new tab"><img src="../assets/maps-lead-generation-enrichment-2cf6186a-1000w.webp" alt="n8n workflow showing Maps sourcing, duplicate removal, separate enrichment paths for businesses with and without websites, email verification, Google Sheets output, and Slack notification." width="1000" height="425" loading="lazy" decoding="async"></a><figcaption><strong>The n8n workflow.</strong> Separate routes handle leads with websites, leads without websites, and the available email data. Open the image to inspect the build.</figcaption></figure>
+    <nav class="cs-toc" aria-label="On this page"><a href="#problem">01 / Problem</a><a href="#solution">02 / Solution</a><a href="#outcome">03 / Outcome</a><a href="#inside">04 / Inside the build</a></nav>
+    <section class="cs-section" id="problem" aria-labelledby="problem-title"><p class="cs-section-label"><span>01</span> The problem</p><div class="cs-prose"><h2 id="problem-title">A business name is only the start of research.</h2><p>A useful B2B lead needs more context: its website, contact details, social presence, and signals that help explain why the business might be relevant to an offer. Gathering those details means moving between Maps listings, websites, and review pages.</p><p>This build brings that research into a repeatable workflow and checks the email addresses it finds before they are used for outreach.</p></div></section>
+    <section class="cs-section" id="solution" aria-labelledby="solution-title">
+      <p class="cs-section-label"><span>02</span> The solution</p>
+      <div class="cs-prose"><h2 id="solution-title">Source, enrich, verify, and organize.</h2><p>The workflow uses <strong>n8n and Serper</strong> to retrieve Maps results and review information, then processes leads through the relevant enrichment route. Website and contact-page research add available emails, phone numbers, and social links. <strong>MyEmailVerifier</strong> checks the collected email addresses.</p>
+        <div class="cs-flow" aria-labelledby="leads-flow-title"><p class="cs-flow-title" id="leads-flow-title">How a search becomes a lead record</p><ol class="cs-flow-steps"><li><strong>Find businesses</strong><span>Read the search criteria and retrieve Google Maps results through Serper.</span></li><li><strong>Clean + enrich</strong><span>Remove duplicates; collect website, contact, social, and review details.</span></li><li><strong>Check emails</strong><span>Send available email addresses through MyEmailVerifier.</span></li><li><strong>Store + notify</strong><span>Write organized records to Google Sheets and notify via Slack.</span></li></ol><p class="cs-flow-branch"><strong>No website?</strong> A separate route still collects review information and records the lead. The output separates records with email, without email, and without a website.</p></div>
+        <ul class="cs-detail-list"><li><strong>Contact details.</strong> Basic business information, website, email addresses, phone information, and social media links where available.</li><li><strong>Business context.</strong> Review count, rating, and negative review details can inform more relevant outreach.</li><li><strong>Structured output.</strong> The workflow logs enriched leads to Google Sheets and sends a Slack completion notification.</li></ul>
+        <ul class="cs-tools" aria-label="Tools used"><li>n8n</li><li>API</li><li>Google Workspace</li><li>Google Sheets</li><li>Google Maps</li><li>Slack</li><li>Serper</li><li>MyEmailVerifier</li></ul>
+      </div>
+    </section>
+    <section class="cs-section" id="outcome" aria-labelledby="outcome-title"><p class="cs-section-label"><span>03</span> The outcome</p><div class="cs-prose"><h2 id="outcome-title">A structured research output, ready to review.</h2><p>The result is a Google Sheets lead list that brings the available business, contact, and review details together. Separate routes retain useful records even when a business has no website or an email address cannot be found.</p><p><strong>See the implementation in the linked demos</strong> and inspect the actual sheet output below.</p><div class="cs-actions"><a class="cs-button cs-button-primary" href="https://www.loom.com/embed/9755de03c0e6460b84b9b22cc7041ebb" target="_blank" rel="noopener">Watch the demo <span aria-hidden="true">↗</span></a><a class="cs-button" href="https://www.loom.com/embed/f933675b39064190b4d2d5589a781c89" target="_blank" rel="noopener">Full walkthrough <span aria-hidden="true">↗</span></a></div></div></section>
+    <section class="cs-section" id="inside" aria-labelledby="inside-title">
+      <p class="cs-section-label"><span>04</span> Inside the build</p>
+      <div class="cs-prose"><h2 id="inside-title">The workflow's output and a related build.</h2><p>The sheet is the handoff: a place to review the collected information and decide which businesses to contact.</p>
+        <figure class="cs-figure" style="margin-top: 1.5rem;"><a href="../assets/maps-lead-generation-enrichment-sheet-output-47dcadde-1800w.webp" target="_blank" rel="noopener" aria-label="Open full-size enriched lead sheet screenshot in a new tab"><img src="../assets/maps-lead-generation-enrichment-sheet-output-47dcadde-1000w.webp" alt="Google Sheets output from Maps Lead Generation and Enrichment, showing the collected business and contact fields." width="1000" height="428" loading="lazy" decoding="async"></a><figcaption><strong>Enriched lead output.</strong> The actual Google Sheets result from the n8n build.</figcaption></figure>
+        <div class="cs-built-projects" aria-label="Related built projects"><a class="cs-built-link" href="../index.html#project-maps-enrichment"><span><strong>Maps Lead Generation &amp; Enrichment</strong><small>The n8n project featured in this case study, with both demo links.</small></span><span class="cs-built-arrow" aria-hidden="true">↗</span></a><a class="cs-built-link" href="../index.html#project-maps-generator"><span><strong>Lead Generator from Google Maps</strong><small>A separate Make.com build that filters and categorizes leads into Airtable and sends Slack notifications.</small></span><span class="cs-built-arrow" aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="cs-cta" aria-labelledby="cta-title"><div><p class="cs-kicker">Let's look at your research process</p><h2 id="cta-title">What would make your lead list more useful?</h2><p>We'll start with the businesses you want to reach, the details your team needs, and where the finished records should go.</p></div><a class="cs-button cs-button-primary" href="../index.html#contact">Book a discovery call <span aria-hidden="true">↗</span></a></section>
+    <nav class="cs-next" aria-label="More case studies"><a href="game-items.html">← Game Items Store Sales Agent</a><a href="../index.html#case-studies">All case studies →</a></nav>
+  </main>
+  <footer class="cs-footer"><div class="cs-wrap"><p>© 2026 Earl Rian Alcera</p><a href="../index.html">Back to portfolio <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

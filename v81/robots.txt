@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://automationera.netlify.app/sitemap.xml

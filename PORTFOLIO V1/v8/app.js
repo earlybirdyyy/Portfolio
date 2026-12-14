@@ -1,0 +1,269 @@
+// Portfolio Interactive Scripts
+
+document.addEventListener("DOMContentLoaded", () => {
+  initNavbar();
+  initProjectFiltering();
+  initModals();
+  initCalendly();
+  updateCurrentYear();
+});
+
+/**
+ * Navigation Bar Scroll and Mobile Menu Toggling
+ */
+function initNavbar() {
+  const navbar = document.querySelector(".navbar");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mobileMenu = document.querySelector(".mobile-menu");
+  const menuIcon = document.querySelector(".menu-icon");
+  const closeIcon = document.querySelector(".close-icon");
+  const mobileLinks = document.querySelectorAll(".mobile-link");
+
+  // Change navbar appearance on scroll
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 20) {
+      navbar.classList.add("glow-border");
+      navbar.style.backgroundColor = "hsl(var(--background) / 0.95)";
+    } else {
+      navbar.classList.remove("glow-border");
+      navbar.style.backgroundColor = "hsl(var(--background) / 0.8)";
+    }
+  });
+
+  // Toggle mobile menu
+  function toggleMenu() {
+    const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", !isExpanded);
+    mobileMenu.classList.toggle("hidden");
+    menuIcon.classList.toggle("hidden");
+    closeIcon.classList.toggle("hidden");
+  }
+
+  menuToggle.addEventListener("click", toggleMenu);
+
+  // Close mobile menu when a link is clicked
+  mobileLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.add("hidden");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuIcon.classList.remove("hidden");
+      closeIcon.classList.add("hidden");
+    });
+  });
+}
+
+/**
+ * Project Tab Filtering
+ */
+function initProjectFiltering() {
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const projectCards = document.querySelectorAll(".project-card");
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      // Remove active class from all buttons and add to clicked
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const filterValue = btn.getAttribute("data-filter");
+
+      projectCards.forEach(card => {
+        const category = card.getAttribute("data-category");
+        const tagsStr = card.getAttribute("data-tags") || "";
+        const tags = tagsStr.split(" ");
+
+        let matches = false;
+
+        if (filterValue === "GHL") {
+          // GoHighLevel filter matches GHL tags
+          matches = tags.some(tag => /go\s*high\s*level|ghl/i.test(tag));
+        } else if (filterValue === "Case Study") {
+          // Matches Case Study category
+          matches = category === "Case Study";
+        } else {
+          // Matches standard tags like n8n, Zapier, Make.com (case insensitive)
+          matches = tags.some(tag => tag.toLowerCase() === filterValue.toLowerCase());
+        }
+
+        if (matches) {
+          card.classList.remove("hidden");
+          // Add quick scale-in transition
+          card.style.animation = "fadeIn 0.4s ease forwards";
+        } else {
+          card.classList.add("hidden");
+          card.style.animation = "none";
+        }
+      });
+    });
+  });
+
+  // Trigger initial filter on load (n8n is active by default)
+  const activeBtn = document.querySelector(".filter-btn.active");
+  if (activeBtn) {
+    activeBtn.click();
+  }
+}
+
+/**
+ * Modals logic for Projects, Certifications, and Trainings preview
+ */
+function initModals() {
+  const modal = document.getElementById("preview-modal");
+  const closeBtn = document.querySelector(".modal-close-btn");
+  const mediaContainer = document.querySelector(".modal-media-container");
+  const categoryLabel = document.querySelector(".modal-category");
+  const dateLabel = document.querySelector(".modal-date");
+  const modalTitle = document.querySelector(".modal-title");
+  const modalDesc = document.querySelector(".modal-desc");
+  const tagsContainer = document.querySelector(".modal-tags-container");
+
+  // Open modal helper
+  function openModal(data) {
+    // Reset contents
+    mediaContainer.innerHTML = "";
+    tagsContainer.innerHTML = "";
+    dateLabel.classList.add("hidden");
+
+    // Title & Description
+    modalTitle.textContent = data.title;
+    modalDesc.textContent = data.desc;
+    categoryLabel.textContent = data.category;
+
+    // Optional Date (Trainings)
+    if (data.date) {
+      dateLabel.textContent = data.date;
+      dateLabel.classList.remove("hidden");
+    }
+
+    // Media (Image or Video Iframe)
+    if (data.demoUrl) {
+      // 16:9 responsive video container
+      const videoWrapper = document.createElement("div");
+      videoWrapper.className = "video-ratio-wrapper";
+      
+      const iframe = document.createElement("iframe");
+      iframe.src = data.demoUrl;
+      iframe.title = data.title;
+      iframe.allowFullscreen = true;
+      iframe.setAttribute("webkitallowfullscreen", "true");
+      iframe.setAttribute("mozallowfullscreen", "true");
+      iframe.setAttribute("frameborder", "0");
+      
+      videoWrapper.appendChild(iframe);
+      mediaContainer.appendChild(videoWrapper);
+    } else {
+      const img = document.createElement("img");
+      img.src = data.image;
+      img.alt = data.title;
+      mediaContainer.appendChild(img);
+    }
+
+    // Tags
+    if (data.tags && data.tags.length > 0) {
+      data.tags.forEach(tag => {
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "tag";
+        tagSpan.textContent = tag;
+        tagsContainer.appendChild(tagSpan);
+      });
+    }
+
+    // Show modal
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden"; // Disable page scroll
+  }
+
+  // Close modal
+  function closeModal() {
+    modal.classList.add("hidden");
+    mediaContainer.innerHTML = ""; // Stop playing videos
+    document.body.style.overflow = ""; // Enable page scroll
+  }
+
+  // Bind clicks to Project Cards
+  document.querySelectorAll(".project-card").forEach(card => {
+    const imgWrapper = card.querySelector(".project-image-wrapper");
+    const demoBtn = card.querySelector(".watch-demo-btn");
+
+    const openHandler = (e) => {
+      e.stopPropagation();
+      const tagSpans = card.querySelectorAll(".project-tags .tag");
+      const tags = Array.from(tagSpans).map(t => t.textContent.trim());
+      
+      openModal({
+        title: card.querySelector(".project-title").textContent,
+        category: card.getAttribute("data-category"),
+        desc: card.querySelector(".project-desc").textContent,
+        image: card.getAttribute("data-image"),
+        demoUrl: card.getAttribute("data-demo"),
+        tags: tags
+      });
+    };
+
+    if (imgWrapper) imgWrapper.addEventListener("click", openHandler);
+    if (demoBtn) demoBtn.addEventListener("click", openHandler);
+  });
+
+  // Bind clicks to Certification Cards
+  document.querySelectorAll(".cert-card").forEach(card => {
+    card.addEventListener("click", () => {
+      openModal({
+        title: card.querySelector(".cert-title").textContent,
+        category: card.getAttribute("data-issuer"),
+        desc: card.querySelector(".cert-desc").textContent,
+        image: card.getAttribute("data-image"),
+        tags: []
+      });
+    });
+  });
+
+  // Bind clicks to Training Cards
+  document.querySelectorAll(".training-card").forEach(card => {
+    card.addEventListener("click", () => {
+      openModal({
+        title: card.querySelector(".training-title").textContent,
+        category: card.getAttribute("data-issuer"),
+        date: card.getAttribute("data-date"),
+        desc: card.querySelector(".training-desc").textContent,
+        image: card.getAttribute("data-image"),
+        tags: []
+      });
+    });
+  });
+
+  // Close Event Listeners
+  closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  
+  // ESC key press to close modal
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+      closeModal();
+    }
+  });
+}
+
+/**
+ * Dynamically Load Calendly external widget
+ */
+function initCalendly() {
+  const calendlyDiv = document.querySelector(".calendly-inline-widget");
+  if (calendlyDiv) {
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    document.body.appendChild(script);
+  }
+}
+
+/**
+ * Update Footer Copyright Year automatically
+ */
+function updateCurrentYear() {
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental Automation Case Study | Automation ERA</title>
+  <meta name="description" content="How Earl Rian Alcera connected a Messenger sales agent, automated availability checks and bookings, and an Android dashboard for a car rental business.">
+  <meta name="author" content="Earl Rian Alcera">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://automationera.netlify.app/case-studies/car-rental.html">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://automationera.netlify.app/case-studies/car-rental.html">
+  <meta property="og:site_name" content="Automation ERA">
+  <meta property="og:title" content="From inquiry to a booking the owner can track — Car Rental Automation">
+  <meta property="og:description" content="A connected car rental workflow: Messenger conversations, calendar availability, booking confirmation, and an owner dashboard.">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=automation-era-a-58">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../case-studies.css">
+</head>
+<body class="cs-page">
+  <a class="cs-skip" href="#main">Skip to case study</a>
+  <header class="cs-header">
+    <div class="cs-wrap cs-header-inner">
+      <a class="cs-logo" href="../index.html" aria-label="Automation ERA — home"><span>Automation</span> ERA</a>
+      <nav aria-label="Main navigation"><a href="../index.html#case-studies">Case studies</a><a href="../about.html">About</a><a class="cs-nav-contact" href="../index.html#contact">Let's talk <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main id="main" class="cs-wrap">
+    <section class="cs-hero" aria-labelledby="case-title">
+      <a class="cs-back" href="../index.html#case-studies"><span aria-hidden="true">←</span> All case studies</a>
+      <p class="cs-kicker">01 / Client work / Car rental operations</p>
+      <h1 id="case-title">From inquiry to a booking the owner can track.</h1>
+      <p class="cs-hero-intro">A Messenger sales agent, automated booking workflow, and mobile dashboard bring the customer conversation and daily rental operations together.</p>
+      <div class="cs-actions"><a class="cs-button cs-button-primary" href="#solution">Explore the workflow <span aria-hidden="true">↓</span></a><a class="cs-button" href="../index.html#contact">Discuss a similar project <span aria-hidden="true">↗</span></a></div>
+      <dl class="cs-facts">
+        <div class="cs-fact"><dt>Client-reported starting point</dt><dd>2–4 hours daily<small>Previously spent on leads, bookings, and follow-ups.</small></dd></div>
+        <div class="cs-fact"><dt>Customer experience</dt><dd>Messenger → confirmed booking<small>Availability, alternatives, and confirmation in the flow.</small></dd></div>
+        <div class="cs-fact"><dt>Owner experience</dt><dd>Bookings on Android<small>Calendar sync, rental details, and voice search.</small></dd></div>
+      </dl>
+    </section>
+    <figure class="cs-figure cs-figure-main">
+      <a href="../assets/car-rental-booking-system-p3-761a745f-1242w.webp" target="_blank" rel="noopener" aria-label="Open full-size Car Rental Booking System workflow in a new tab"><img src="../assets/car-rental-booking-system-p3-761a745f-1000w.webp" alt="Make.com booking workflow connecting webhooks, Google Calendar availability checks, conditional routing, Botcake, and Google Sheets." width="1000" height="564" loading="lazy" decoding="async"></a>
+      <figcaption><strong>The booking workflow.</strong> Calendar checks lead to either a booking confirmation or an alternative vehicle or date. Open the image to inspect the build.</figcaption>
+    </figure>
+    <nav class="cs-toc" aria-label="On this page"><a href="#problem">01 / Problem</a><a href="#solution">02 / Solution</a><a href="#outcome">03 / Outcome</a><a href="#inside">04 / Inside the build</a></nav>
+    <section class="cs-section" id="problem" aria-labelledby="problem-title">
+      <p class="cs-section-label"><span>01</span> The problem</p>
+      <div class="cs-prose"><h2 id="problem-title">The owner was the connection between every step.</h2><p>Answering customer questions, checking dates, recording bookings, and following up all needed the owner's attention. Ralph, the car rental business owner, reported spending <strong>2–4 hours each day</strong> on leads, bookings, and follow-ups before the automation.</p><p>A useful solution had to cover the whole journey: help the customer find an available vehicle, record the booking, and make the result easy for the owner to see while away from a laptop.</p></div>
+    </section>
+    <section class="cs-section" id="solution" aria-labelledby="solution-title">
+      <p class="cs-section-label"><span>02</span> The solution</p>
+      <div class="cs-prose">
+        <h2 id="solution-title">One operating journey, three connected builds.</h2>
+        <p>The <strong>Car Rental Sales Agent</strong> handles the Messenger conversation. The <strong>Car Rental Booking System</strong> checks availability, confirms the booking, and records it. The <strong>Car Rental Admin Dashboard App</strong> gives the owner an Android view of the calendar and customer records.</p>
+        <div class="cs-flow" aria-labelledby="rental-flow-title">
+          <p class="cs-flow-title" id="rental-flow-title">How the request moves through the system</p>
+          <ol class="cs-flow-steps"><li><strong>Customer inquiry</strong><span>Messenger questions, vehicle choice, and rental dates.</span></li><li><strong>Availability check</strong><span>Make.com checks the requested vehicle and dates in Google Calendar.</span></li><li><strong>Confirm + record</strong><span>Send a confirmation, create the calendar event, and log the booking in Google Sheets.</span></li><li><strong>Owner visibility</strong><span>The Android app syncs with Google Calendar to show the rental.</span></li></ol>
+          <p class="cs-flow-branch"><strong>Vehicle or dates unavailable?</strong> Recommend another vehicle or date, then run the availability check again.</p>
+        </div>
+        <ul class="cs-detail-list"><li><strong>Conversations continue around the clock.</strong> The agent answers inquiries, auto-DMs, replies to comments, and schedules follow-ups when needed.</li><li><strong>The booking has a record.</strong> Customer details move into a calendar event and a Google Sheets log after confirmation.</li><li><strong>The owner can work from a phone.</strong> Active and pending rentals, customer records, and voice-assisted booking search are available in the Android dashboard.</li></ul>
+        <ul class="cs-tools" aria-label="Tools used"><li>Make.com</li><li>Botcake</li><li>ChatGPT</li><li>Google Calendar</li><li>Google Sheets</li><li>Webhooks</li><li>API</li><li>AI Studio</li></ul>
+      </div>
+    </section>
+    <section class="cs-section" id="outcome" aria-labelledby="outcome-title">
+      <p class="cs-section-label"><span>03</span> The outcome</p>
+      <div class="cs-prose"><h2 id="outcome-title">The routine work moves through the system.</h2><p>Ralph reports that the automated system now handles the repetitive parts of the rental business. The dashboard is actively used to replace manual, desk-bound booking tracking.</p>
+        <figure class="cs-quote"><blockquote>“I used to spend 2–4 hours daily talking to leads, managing every booking, and doing follow-ups for my car rental business, but now I don't. Now that our system is automated, I just simply run some ads and let the AI handle the boring parts of the business. I also don't need to hire someone, which would definitely cost me more.”</blockquote><figcaption><strong>Ralph</strong> · Car Rental Business Owner · Lightly edited for grammar</figcaption></figure>
+        <p class="cs-evidence-note">Client-reported experience. The 2–4-hour figure describes Ralph's daily workload before automation.</p>
+      </div>
+    </section>
+    <section class="cs-section" id="inside" aria-labelledby="inside-title">
+      <p class="cs-section-label"><span>04</span> Inside the build</p>
+      <div class="cs-prose"><h2 id="inside-title">From the customer inbox to the owner's phone.</h2><p>These are the actual project screens and components behind the operating flow.</p>
+        <div class="cs-gallery">
+          <figure class="cs-figure"><a href="../assets/car-rental-sales-agent-cde951ac-1581w.webp" target="_blank" rel="noopener" aria-label="Open full-size Car Rental Sales Agent screenshot in a new tab"><img src="../assets/car-rental-sales-agent-cde951ac-1000w.webp" alt="Car Rental Sales Agent configuration in Botcake." width="1000" height="235" loading="lazy" decoding="async"></a><figcaption><strong>Car Rental Sales Agent.</strong> The customer-facing conversation layer in Messenger.</figcaption></figure>
+          <figure class="cs-figure cs-figure-portrait"><a href="../assets/car-rental-admin-dashboard-app-f21cfa14-1080w.webp" target="_blank" rel="noopener" aria-label="Open full-size car rental Android dashboard screenshot in a new tab"><img src="../assets/car-rental-admin-dashboard-app-f21cfa14-1000w.webp" alt="Android car rental dashboard with active and pending rentals, calendar synchronization, customer search, and booking records." width="1000" height="2037" loading="lazy" decoding="async"></a><figcaption><strong>Car Rental Admin Dashboard App.</strong> An Android view of rental activity and customer records.</figcaption></figure>
+        </div>
+        <div class="cs-built-projects" aria-label="Related built projects"><a class="cs-built-link" href="../index.html#project-car-rental-booking"><span><strong>Car Rental Booking System</strong><small>Availability, alternatives, confirmation, and booking records.</small></span><span class="cs-built-arrow" aria-hidden="true">↗</span></a><a class="cs-built-link" href="../index.html#project-car-rental-agent"><span><strong>Car Rental Sales Agent</strong><small>Messenger inquiries, automated replies, and scheduled follow-ups.</small></span><span class="cs-built-arrow" aria-hidden="true">↗</span></a><a class="cs-built-link" href="../index.html#project-car-rental-dashboard"><span><strong>Car Rental Admin Dashboard App</strong><small>Calendar-connected Android dashboard with voice search.</small></span><span class="cs-built-arrow" aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="cs-cta" aria-labelledby="cta-title"><div><p class="cs-kicker">Let's look at your workflow</p><h2 id="cta-title">Still connecting every step yourself?</h2><p>Bring the booking process, inbox, or daily task that takes too much of your attention. We'll map out where automation can help.</p></div><a class="cs-button cs-button-primary" href="../index.html#contact">Book a discovery call <span aria-hidden="true">↗</span></a></section>
+    <nav class="cs-next" aria-label="More case studies"><a href="../index.html#case-studies">← All case studies</a><a href="game-items.html">Next: Game Items Store Sales Agent →</a></nav>
+  </main>
+  <footer class="cs-footer"><div class="cs-wrap"><p>© 2026 Earl Rian Alcera</p><a href="../index.html">Back to portfolio <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>

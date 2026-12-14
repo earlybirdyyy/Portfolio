@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="matteBlack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#232323"/>
+      <stop offset="50%" stop-color="#161616"/>
+      <stop offset="100%" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="dieBlack" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#272727"/>
+      <stop offset="100%" stop-color="#131313"/>
+    </linearGradient>
+    <linearGradient id="crimsonDot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4302B"/>
+      <stop offset="100%" stop-color="#7A1414"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="30%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="dropShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Circuit traces (matte black) -->
+  <g stroke="#141414" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- top -->
+    <path d="M176,146 L176,110 L130,110 L130,58"/>
+    <path d="M216,146 L216,78"/>
+    <path d="M256,146 L256,52"/>
+    <path d="M296,146 L296,78"/>
+    <path d="M336,146 L336,110 L382,110 L382,58"/>
+    <!-- bottom -->
+    <path d="M176,366 L176,402 L130,402 L130,454"/>
+    <path d="M216,366 L216,434"/>
+    <path d="M256,366 L256,460"/>
+    <path d="M296,366 L296,434"/>
+    <path d="M336,366 L336,402 L382,402 L382,454"/>
+    <!-- left -->
+    <path d="M146,176 L110,176 L110,130 L58,130"/>
+    <path d="M146,216 L78,216"/>
+    <path d="M146,256 L52,256"/>
+    <path d="M146,296 L78,296"/>
+    <path d="M146,336 L110,336 L110,382 L58,382"/>
+    <!-- right -->
+    <path d="M366,176 L402,176 L402,130 L454,130"/>
+    <path d="M366,216 L434,216"/>
+    <path d="M366,256 L460,256"/>
+    <path d="M366,296 L434,296"/>
+    <path d="M366,336 L402,336 L402,382 L454,382"/>
+  </g>
+
+  <!-- thin secondary hairline traces for extra circuit detail -->
+  <g stroke="#141414" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7">
+    <path d="M130,58 L130,40 L108,40"/>
+    <path d="M382,58 L382,40 L404,40"/>
+    <path d="M130,454 L130,472 L108,472"/>
+    <path d="M382,454 L382,472 L404,472"/>
+    <path d="M58,130 L40,130 L40,108"/>
+    <path d="M58,382 L40,382 L40,404"/>
+    <path d="M454,130 L472,130 L472,108"/>
+    <path d="M454,382 L472,382 L472,404"/>
+  </g>
+
+  <!-- Pin nubs -->
+  <g fill="#141414">
+    <rect x="171" y="146" width="10" height="24"/>
+    <rect x="211" y="146" width="10" height="24"/>
+    <rect x="251" y="146" width="10" height="24"/>
+    <rect x="291" y="146" width="10" height="24"/>
+    <rect x="331" y="146" width="10" height="24"/>
+
+    <rect x="171" y="342" width="10" height="24"/>
+    <rect x="211" y="342" width="10" height="24"/>
+    <rect x="251" y="342" width="10" height="24"/>
+    <rect x="291" y="342" width="10" height="24"/>
+    <rect x="331" y="342" width="10" height="24"/>
+
+    <rect x="146" y="171" width="24" height="10"/>
+    <rect x="146" y="211" width="24" height="10"/>
+    <rect x="146" y="251" width="24" height="10"/>
+    <rect x="146" y="291" width="24" height="10"/>
+    <rect x="146" y="331" width="24" height="10"/>
+
+    <rect x="342" y="171" width="24" height="10"/>
+    <rect x="342" y="211" width="24" height="10"/>
+    <rect x="342" y="251" width="24" height="10"/>
+    <rect x="342" y="291" width="24" height="10"/>
+    <rect x="342" y="331" width="24" height="10"/>
+  </g>
+
+  <!-- Crimson pin-tip dots (with subtle gradient) -->
+  <g fill="url(#crimsonDot)">
+    <circle cx="130" cy="58" r="9"/>
+    <circle cx="216" cy="78" r="9"/>
+    <circle cx="256" cy="52" r="9"/>
+    <circle cx="296" cy="78" r="9"/>
+    <circle cx="382" cy="58" r="9"/>
+
+    <circle cx="130" cy="454" r="9"/>
+    <circle cx="216" cy="434" r="9"/>
+    <circle cx="256" cy="460" r="9"/>
+    <circle cx="296" cy="434" r="9"/>
+    <circle cx="382" cy="454" r="9"/>
+
+    <circle cx="58" cy="130" r="9"/>
+    <circle cx="78" cy="216" r="9"/>
+    <circle cx="52" cy="256" r="9"/>
+    <circle cx="78" cy="296" r="9"/>
+    <circle cx="58" cy="382" r="9"/>
+
+    <circle cx="454" cy="130" r="9"/>
+    <circle cx="434" cy="216" r="9"/>
+    <circle cx="460" cy="256" r="9"/>
+    <circle cx="434" cy="296" r="9"/>
+    <circle cx="454" cy="382" r="9"/>
+  </g>
+  <!-- tiny accent dots on secondary hairline ends -->
+  <g fill="#5c1212">
+    <circle cx="108" cy="40" r="4"/>
+    <circle cx="404" cy="40" r="4"/>
+    <circle cx="108" cy="472" r="4"/>
+    <circle cx="404" cy="472" r="4"/>
+    <circle cx="40" cy="108" r="4"/>
+    <circle cx="40" cy="404" r="4"/>
+    <circle cx="472" cy="108" r="4"/>
+    <circle cx="472" cy="404" r="4"/>
+  </g>
+
+  <!-- Chip body: matte black with subtle sheen -->
+  <rect x="166" y="166" width="180" height="180" rx="24" fill="url(#matteBlack)" stroke="#000000" stroke-width="3" filter="url(#dropShadow)"/>
+  <rect x="166" y="166" width="180" height="180" rx="24" fill="url(#sheen)"/>
+  <!-- inner bevel ring -->
+  <rect x="174" y="174" width="164" height="164" rx="18" fill="none" stroke="#3a3a3a" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- pin-1 orientation notch -->
+  <circle cx="188" cy="188" r="5" fill="#8f1d1d"/>
+
+  <!-- Die (inner square): matte black with crimson double border -->
+  <rect x="197" y="197" width="118" height="118" rx="16" fill="url(#dieBlack)" stroke="#7A1414" stroke-width="7"/>
+  <rect x="203" y="203" width="106" height="106" rx="12" fill="none" stroke="#C4302B" stroke-width="1.5" opacity="0.55"/>
+
+  <!-- faint diagonal brushed-texture hairlines inside die -->
+  <g stroke="#FFFFFF" stroke-width="1" opacity="0.04">
+    <line x1="203" y1="309" x2="309" y2="203"/>
+    <line x1="203" y1="285" x2="285" y2="203"/>
+    <line x1="203" y1="261" x2="261" y2="203"/>
+    <line x1="227" y1="309" x2="309" y2="227"/>
+    <line x1="251" y1="309" x2="309" y2="251"/>
+  </g>
+
+  <!-- ERA wordmark: Poppins Bold letterforms, vectorized to fit exactly inside inner red square -->
+  <!-- subtle shadow copy for depth -->
+  <g transform="translate(257,258) scale(0.052887,-0.052887) translate(-988.500,-351.000)" opacity="0.35">
+    <path fill="#000000" d="M233 565V423H462V291H233V137H492V0H62V702H492V565Z"/>
+    <path fill="#000000" transform="translate(541,0)" d="M420 0 274 265H233V0H62V702H349Q432 702 490.5 673.0Q549 644 578.0 593.5Q607 543 607 481Q607 411 567.5 356.0Q528 301 451 278L613 0ZM233 386H339Q386 386 409.5 409.0Q433 432 433 474Q433 514 409.5 537.0Q386 560 339 560H233Z"/>
+    <path fill="#000000" transform="translate(1193,0)" d="M499 124H237L195 0H16L270 702H468L722 0H541ZM455 256 368 513 282 256Z"/>
+  </g>
+  <!-- main colored letterforms -->
+  <g transform="translate(256,256) scale(0.052887,-0.052887) translate(-988.500,-351.000)">
+    <path fill="#C4302B" d="M233 565V423H462V291H233V137H492V0H62V702H492V565Z"/>
+    <path fill="#C4302B" transform="translate(541,0)" d="M420 0 274 265H233V0H62V702H349Q432 702 490.5 673.0Q549 644 578.0 593.5Q607 543 607 481Q607 411 567.5 356.0Q528 301 451 278L613 0ZM233 386H339Q386 386 409.5 409.0Q433 432 433 474Q433 514 409.5 537.0Q386 560 339 560H233Z"/>
+    <path fill="#FFFFFF" transform="translate(1193,0)" d="M499 124H237L195 0H16L270 702H468L722 0H541ZM455 256 368 513 282 256Z"/>
+  </g>
+</svg>

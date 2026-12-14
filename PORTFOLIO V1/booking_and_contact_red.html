@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Discovery Call</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink-muted: #555;
+    --ink-faint: #999;
+    --surface: #ffffff;
+    --surface-subtle: #f7f7f5;
+    --border: #e5e5e2;
+    --accent-mid: #8B2020;
+    --accent-hover: #a82828;
+    --accent-glow: rgba(139,32,32,0.10);
+    --accent-label: #7a1c1c;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f0efe9;
+      --ink-muted: #a8a6a0;
+      --ink-faint: #666;
+      --surface: #141414;
+      --surface-subtle: #1d1d1b;
+      --border: #2a2a28;
+      --accent-mid: #9e2a2a;
+      --accent-hover: #b83333;
+      --accent-glow: rgba(158,42,42,0.15);
+      --accent-label: #c46060;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-label);
+    margin-bottom: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 1.5px;
+    background: var(--accent-mid);
+    border-radius: 2px;
+  }
+
+  h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .sub {
+    font-size: 16px;
+    color: var(--ink-muted);
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+
+  .expect-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .expect-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 7px 14px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .expect-pill svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--accent-mid);
+    flex-shrink: 0;
+  }
+
+  .cal-wrapper {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface-subtle);
+    margin-bottom: 64px;
+    min-height: 600px;
+  }
+  .cal-wrapper iframe,
+  .cal-wrapper > div {
+    width: 100% !important;
+    min-height: 600px !important;
+    border: none !important;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+    color: var(--ink-faint);
+    font-size: 13px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .contact-header { margin-bottom: 28px; }
+  .contact-header h3 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .contact-header p { font-size: 15px; color: var(--ink-muted); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .contact-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.14s;
+  }
+  .contact-card:hover {
+    border-color: var(--accent-mid);
+    box-shadow: 0 0 0 3px var(--accent-glow), 0 2px 12px rgba(139,32,32,0.08);
+    transform: translateY(-2px);
+  }
+  .contact-card:active { transform: translateY(0); }
+
+  .card-icon-wrap {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .card-icon-wrap svg { width: 18px; height: 18px; stroke: var(--accent-mid); }
+
+  .card-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+  }
+  .card-value { font-size: 14px; font-weight: 500; color: var(--ink); word-break: break-all; }
+  .card-hint { font-size: 12px; color: var(--ink-faint); margin-top: 3px; }
+
+  .form-section {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+  .form-section h4 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .form-section .form-sub { font-size: 14px; color: var(--ink-muted); margin-bottom: 24px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field.full { grid-column: 1 / -1; }
+
+  label { font-size: 13px; font-weight: 500; color: var(--ink-muted); }
+
+  input, textarea {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+    resize: none;
+  }
+  input::placeholder, textarea::placeholder { color: var(--ink-faint); }
+  input:focus, textarea:focus {
+    border-color: var(--accent-mid);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  textarea { min-height: 110px; line-height: 1.6; }
+
+  .form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .form-note {
+    font-size: 12px;
+    color: var(--ink-faint);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .form-note svg { width: 13px; height: 13px; stroke: var(--ink-faint); }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-mid);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 11px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.12s;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 2px 14px rgba(139,32,32,0.22);
+  }
+  .submit-btn:active { transform: scale(0.98); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .submit-btn svg { width: 15px; height: 15px; stroke: #fff; }
+
+  .spinner {
+    width: 15px; height: 15px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .success-msg {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: #065f46;
+    margin-top: 16px;
+  }
+  .success-msg.show { display: flex; }
+  .success-msg svg { width: 18px; height: 18px; stroke: #059669; flex-shrink: 0; }
+
+  .error-msg {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: #991b1b;
+    margin-top: 16px;
+  }
+  .error-msg.show { display: flex; }
+  .error-msg svg { width: 18px; height: 18px; stroke: #dc2626; flex-shrink: 0; }
+
+  @media (max-width: 600px) {
+    .page { padding: 40px 16px 60px; }
+    .form-section { padding: 22px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="section-label">Discovery call</div>
+  <h2>Let's talk about your workflow</h2>
+  <p class="sub">Book a free 30-minute call. No pitch — just an honest look at what automation can do for your business.</p>
+
+  <div class="expect-row">
+    <div class="expect-pill">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      30 minutes
+    </div>
+    <div class="expect-pill">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Video call via Google Meet
+    </div>
+    <div class="expect-pill">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Works across all timezones
+    </div>
+    <div class="expect-pill">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><polyline points="20 6 9 17 4 12"/></svg>
+      No commitment required
+    </div>
+  </div>
+
+  <div class="cal-wrapper" id="cal-container"></div>
+
+  <div class="divider">or reach out directly</div>
+
+  <div class="contact-header">
+    <h3>Get in touch</h3>
+    <p>Prefer to send a message first? Pick whichever works best for you.</p>
+  </div>
+
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:earlrianalcera@gmail.com">
+      <div class="card-icon-wrap">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-label">Email</div>
+        <div class="card-value">earlrianalcera@gmail.com</div>
+        <div class="card-hint">Replies within 24 hrs</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://www.linkedin.com/in/earl-rian-alcera-9585133a2" target="_blank" rel="noopener">
+      <div class="card-icon-wrap">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <div class="card-text">
+        <div class="card-label">LinkedIn</div>
+        <div class="card-value">linkedin.com/in/earl-rian-alcera</div>
+        <div class="card-hint">DMs open</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="form-section">
+    <h4>Send a message</h4>
+    <p class="form-sub">Tell me a bit about your project and I'll get back to you within one business day.</p>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="fname">Your name</label>
+        <input type="text" id="fname" placeholder="Alex Johnson" required>
+      </div>
+      <div class="field">
+        <label for="femail">Email address</label>
+        <input type="email" id="femail" placeholder="alex@company.com" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label for="fcompany">Company (optional)</label>
+        <input type="text" id="fcompany" placeholder="Acme Inc.">
+      </div>
+      <div class="field">
+        <label for="ftools">Tools you're using</label>
+        <input type="text" id="ftools" placeholder="e.g. Make, HubSpot, Airtable">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field full">
+        <label for="fmessage">What do you need automated?</label>
+        <textarea id="fmessage" placeholder="Describe the workflow or problem you're trying to solve..." required></textarea>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <span class="form-note">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Your info is never shared
+      </span>
+      <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">
+        Send message
+        <svg id="send-icon" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <div class="spinner" id="spinner"></div>
+      </button>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Message sent! I'll reply within one business day.
+    </div>
+
+    <div class="error-msg" id="error-msg">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Something went wrong. Please email me directly at earlrianalcera@gmail.com
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/@calcom/embed-snippet@0.1.3/dist/embed.umd.js';
+  s.onload = function() {
+    if (window.Cal) {
+      Cal("init", { origin: "https://cal.com" });
+      Cal("inline", {
+        elementOrSelector: "#cal-container",
+        calLink: "earl-rian-alcera-s9x2xs",
+        config: { layout: "month_view" }
+      });
+    }
+  };
+  document.head.appendChild(s);
+})();
+
+async function handleSubmit() {
+  const name    = document.getElementById('fname').value.trim();
+  const email   = document.getElementById('femail').value.trim();
+  const company = document.getElementById('fcompany').value.trim();
+  const tools   = document.getElementById('ftools').value.trim();
+  const message = document.getElementById('fmessage').value.trim();
+
+  if (!name || !email || !message) {
+    alert('Please fill in your name, email, and message.');
+    return;
+  }
+
+  const btn     = document.getElementById('submit-btn');
+  const spinner = document.getElementById('spinner');
+  const icon    = document.getElementById('send-icon');
+
+  btn.disabled          = true;
+  spinner.style.display = 'block';
+  icon.style.display    = 'none';
+
+  document.getElementById('success-msg').classList.remove('show');
+  document.getElementById('error-msg').classList.remove('show');
+
+  try {
+    const res = await fetch('https://formspree.io/f/xlgyjdan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name, email, company, tools, message })
+    });
+
+    if (res.ok) {
+      document.getElementById('success-msg').classList.add('show');
+      document.getElementById('fname').value    = '';
+      document.getElementById('femail').value   = '';
+      document.getElementById('fcompany').value = '';
+      document.getElementById('ftools').value   = '';
+      document.getElementById('fmessage').value = '';
+    } else {
+      document.getElementById('error-msg').classList.add('show');
+      btn.disabled = false;
+    }
+  } catch(e) {
+    document.getElementById('error-msg').classList.add('show');
+    btn.disabled = false;
+  }
+
+  spinner.style.display = 'none';
+  icon.style.display    = 'block';
+}
+</script>
+</body>
+</html>
